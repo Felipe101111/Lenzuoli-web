@@ -32,5 +32,5 @@
 ## Notes
 
 - Clarificaciones resueltas: WhatsApp pendiente y configurable (FR-015); envíos por CABA y zonas de Buenos Aires, costos a coordinar (FR-019); política de cambios pendiente (FR-020).
-- Datos de negocio pendientes (productos, historia, WhatsApp, email, Instagram, costos, medios de pago, cambios) quedan como contenido pendiente con marcador visible, listados en Assumptions.
+- Datos de negocio pendientes (productos, historia, WhatsApp, email, Instagram, costos, medios de pago, cambios) se ocultan o se reemplazan por una invitación a consultar por WhatsApp, sin textos de relleno, listados en Assumptions.
 - Todos los items pasan; listo para `/speckit-clarify` o `/speckit-plan`.

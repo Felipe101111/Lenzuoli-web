@@ -8,6 +8,16 @@
 
 **Input**: User description: "Sitio web de Lenzuoli, marca argentina de productos textiles 100% artesanales hechos con tela (colección «Luxury Bedding»). Presenta la marca, muestra el catálogo por categorías y permite armar un pedido que se envía por WhatsApp. Sin local físico, pago online ni modelo 3D en esta primera versión."
 
+## Clarifications
+
+### Session 2026-11-30
+
+- Q: ¿El sitio debe mostrar precios de los productos en esta primera versión? → A: No; no se muestran precios y se cotiza por WhatsApp.
+- Q: ¿Cómo se eligen el tamaño y el color de un producto? → A: Por separado, cualquier combinación de los tamaños y colores listados.
+- Q: ¿Un producto puede aparecer en más de una categoría? → A: Sí, puede pertenecer a varias categorías.
+- Q: ¿El mensaje de WhatsApp debe incluir datos de la persona cargados en el sitio? → A: No; solo la lista de productos, variantes y cantidades; nombre, zona y demás datos se conversan por WhatsApp.
+- Q: Mientras falten datos del negocio, ¿qué debe ver la persona visitante en esas secciones? → A: Se oculta lo pendiente o se invita a consultar por WhatsApp; sin textos de relleno.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Descubrir la marca y sus categorías desde Instagram (Priority: P1)
@@ -74,7 +84,7 @@ La dueña o dueño del negocio agrega, edita o quita productos modificando únic
 
 1. **Given** un producto nuevo cargado en el archivo de datos, **When** se publica el sitio, **Then** aparece en Catálogo, en la página de su categoría y tiene su ficha con galería, especificaciones y variantes.
 2. **Given** un producto editado (nombre, medidas, colores o fotos) en el archivo de datos, **When** se publica el sitio, **Then** todas las vistas muestran la información actualizada.
-3. **Given** un producto con un dato opcional ausente (por ejemplo, el precio), **When** se muestra, **Then** las páginas funcionan igual y simplemente omiten ese dato.
+3. **Given** un producto con un dato opcional ausente (por ejemplo, una segunda foto), **When** se muestra, **Then** las páginas funcionan igual y simplemente omiten ese dato.
 
 ---
 
@@ -84,7 +94,7 @@ Una persona quiere conocer la historia de Lenzuoli, leer el texto institucional 
 
 **Why this priority**: Genera confianza y reduce consultas, pero depende de contenido que aún está pendiente.
 
-**Independent Test**: Navegar a cada página desde el menú y verificar que existen, muestran su contenido (o el marcador de contenido pendiente) y ofrecen un camino hacia WhatsApp.
+**Independent Test**: Navegar a cada página desde el menú y verificar que existen, muestran su contenido (o, si falta, se omiten sin texto de relleno e invitan a consultar por WhatsApp) y ofrecen un camino hacia WhatsApp.
 
 **Acceptance Scenarios**:
 
@@ -116,7 +126,7 @@ Una persona quiere conocer la historia de Lenzuoli, leer el texto institucional 
 - **FR-001**: El sitio MUST ofrecer las páginas: Inicio, Catálogo, una página por cada una de las 6 categorías (Comedor, Dormitorio, Cocina, Baño, Placard y Huellitas), Ficha de producto, Nosotros, Preguntas frecuentes, Envíos, Contacto y Pedido.
 - **FR-002**: Todas las páginas MUST compartir una navegación consistente que dé acceso a las secciones principales y al Pedido, indicando la cantidad de productos del pedido.
 - **FR-003**: Inicio MUST incluir: hero con propuesta de valor, grilla con las 6 categorías, sección «Cómo se compra» en 3 pasos, bloque «Por qué Lenzuoli» (artesanal, detalles exclusivos, calidad), vista previa de la historia de la marca y llamado a la acción a WhatsApp.
-- **FR-004**: Catálogo MUST mostrar una grilla de productos filtrable por categoría, con foto, nombre y acceso a la ficha de cada uno.
+- **FR-004**: Catálogo MUST mostrar una grilla de productos filtrable por categoría (un producto con varias categorías aparece al filtrar por cualquiera de ellas, y una sola vez en la grilla completa), con foto, nombre y acceso a la ficha de cada uno.
 - **FR-005**: Cada página de categoría MUST mostrar su descripción y sus productos; la de Huellitas MUST tener una presentación propia, más cálida, respetando la paleta de la marca.
 - **FR-006**: Cada ficha de producto MUST mostrar galería de fotos, descripción, especificaciones (tamaño, color, material), selector de variantes, botón «Agregar al pedido» y el aviso artesanal.
 - **FR-007**: El texto obligatorio de las fichas («Se trata de un producto 100% artesanal. El tiempo de fabricación puede ser de 10 días hábiles desde la confirmación de la compra. Las imágenes son solo ilustrativas. El tono de las telas puede variar según la iluminación.») MUST aparecer en todas las fichas, definido en un único lugar.
@@ -125,23 +135,23 @@ Una persona quiere conocer la historia de Lenzuoli, leer el texto institucional 
 
 **Pedido y WhatsApp**
 
-- **FR-010**: La persona MUST poder agregar productos con su variante (tamaño y color) y cantidad a un pedido, sin registrarse ni iniciar sesión.
+- **FR-010**: La persona MUST poder agregar productos con su variante (un tamaño y un color elegidos por separado entre los listados del producto) y cantidad a un pedido, sin registrarse ni iniciar sesión.
 - **FR-011**: El panel de Pedido MUST listar cada producto con su variante y cantidad, y permitir modificar cantidades y quitar productos.
 - **FR-012**: El pedido MUST conservarse al navegar entre páginas y al volver al sitio desde el mismo dispositivo.
-- **FR-013**: El botón de envío MUST abrir WhatsApp hacia el número de la marca con un mensaje prearmado que liste todos los productos, variantes y cantidades del pedido.
+- **FR-013**: El botón de envío MUST abrir WhatsApp hacia el número de la marca con un mensaje prearmado que liste todos los productos, variantes y cantidades del pedido, sin pedir ni incluir datos personales cargados en el sitio.
 - **FR-014**: El sitio MUST NOT procesar pagos ni exigir cuentas de usuario; el pedido solo se envía por WhatsApp.
-- **FR-015**: El número de WhatsApp de la marca todavía no está definido; MUST configurarse en un único lugar y, hasta recibirlo, el sitio MUST mostrar un marcador de contenido pendiente visible para el equipo, sin enlaces rotos para las personas visitantes.
+- **FR-015**: El número de WhatsApp de la marca todavía no está definido; MUST configurarse en un único lugar y es requisito para publicar el sitio, ya que de él dependen el envío del pedido y los llamados a la acción. Hasta tenerlo, el sitio no MUST mostrar enlaces de WhatsApp rotos.
 
 **Datos y mantenimiento**
 
-- **FR-016**: Los productos (nombre, categoría, descripción, medidas, colores, material, fotos y variantes) MUST definirse en un único archivo de datos, y todas las páginas de producto, catálogo y categoría MUST generarse a partir de él.
+- **FR-016**: Los productos (nombre, categorías, descripción, medidas, colores, material, fotos y variantes) MUST definirse en un único archivo de datos, y todas las páginas de producto, catálogo y categoría MUST generarse a partir de él.
 - **FR-017**: Agregar, editar o quitar un producto MUST requerir modificar solo ese archivo de datos y sus imágenes, sin cambiar las páginas.
-- **FR-018**: El precio MUST ser opcional: ninguna página ni el mensaje de WhatsApp pueden depender de que un producto tenga precio.
+- **FR-018**: El sitio MUST NOT mostrar precios en ninguna página ni en el mensaje de WhatsApp; el precio se cotiza en la conversación por WhatsApp.
 
 **Envíos y políticas**
 
-- **FR-019**: La página de Envíos MUST informar las zonas de cobertura y los costos de envío, y el flujo de compra MUST explicar que el envío se coordina por WhatsApp. Por ahora la cobertura informada es CABA y zonas de Buenos Aires; el detalle de zonas y los costos aún no están definidos y se informan como pendientes (el costo se coordina por WhatsApp).
-- **FR-020**: Preguntas frecuentes MUST cubrir al menos cómo se compra, tiempos de fabricación, envíos, medios de pago y cambios, con la información que provea el negocio; la política de cambios aún no está definida y se muestra como contenido pendiente hasta que el negocio la provea.
+- **FR-019**: La página de Envíos MUST informar las zonas de cobertura y los costos de envío, y el flujo de compra MUST explicar que el envío se coordina por WhatsApp. Por ahora la cobertura informada es CABA y zonas de Buenos Aires; el detalle de zonas y los costos aún no están definidos, por lo que la página indica que el costo se coordina por WhatsApp en lugar de mostrar valores.
+- **FR-020**: Preguntas frecuentes MUST cubrir al menos cómo se compra, tiempos de fabricación, envíos, medios de pago y cambios, con la información que provea el negocio; la política de cambios aún no está definida: hasta que el negocio la provea, no se muestra texto de relleno y se invita a consultar por WhatsApp.
 
 **Identidad, calidad y alcance**
 
@@ -153,9 +163,9 @@ Una persona quiere conocer la historia de Lenzuoli, leer el texto institucional 
 
 ### Key Entities
 
-- **Categoría**: ambiente del hogar (Comedor, Dormitorio, Cocina, Baño, Placard, Huellitas). Atributos: nombre, descripción, imagen y presentación (Huellitas con estilo propio). Contiene muchos productos.
-- **Producto**: artículo textil artesanal. Atributos: nombre, categoría, descripción, material, fotos, tamaños y colores disponibles, precio (opcional). Tiene una o más variantes.
-- **Variante**: combinación de tamaño y color elegible de un producto.
+- **Categoría**: ambiente del hogar (Comedor, Dormitorio, Cocina, Baño, Placard, Huellitas). Atributos: nombre, descripción, imagen y presentación (Huellitas con estilo propio). Contiene muchos productos; un producto puede estar en varias categorías.
+- **Producto**: artículo textil artesanal. Atributos: nombre, una o más categorías, descripción, material, fotos, lista de tamaños y lista de colores disponibles (sin precio).
+- **Variante**: combinación elegida de un tamaño y un color de las listas del producto; cualquier combinación es seleccionable.
 - **Pedido**: conjunto de líneas elegidas por la persona visitante, conservado en su dispositivo hasta enviarse; no se asocia a una cuenta.
 - **Línea de pedido**: producto + variante + cantidad.
 - **Contenido institucional**: textos de marca y legales (texto institucional, aviso artesanal, historia, preguntas frecuentes, envíos, políticas, datos de contacto) mantenidos cada uno en un único lugar.
@@ -179,9 +189,9 @@ Una persona quiere conocer la historia de Lenzuoli, leer el texto institucional 
 - El público principal llega desde Instagram usando celular; la experiencia se diseña primero para celular y luego para escritorio.
 - No hay local físico: la venta se cierra por conversación de WhatsApp y el pago y la coordinación del envío ocurren fuera del sitio.
 - El sitio es de solo lectura para las personas visitantes: no guarda datos personales ni pedidos en servidores; el pedido en curso se guarda solo en el dispositivo de la persona.
-- El mensaje de WhatsApp no incluye datos personales obligatorios; el resto se acuerda en la conversación.
-- Los precios no son obligatorios en el sitio; si el negocio decide mostrarlos, se agregarán como dato opcional.
-- Las variantes se componen de tamaño y color; las combinaciones no disponibles se resuelven en la conversación por WhatsApp (no hay stock en tiempo real).
-- Contenido pendiente del negocio, que se carga como marcador visible hasta recibirlo y debe poder completarse sin cambios de diseño: lista de productos y sus especificaciones, historia de la marca, número de WhatsApp, email, Instagram oficial, detalle de zonas y costos de envío, medios de pago y política de cambios.
+- El mensaje de WhatsApp no incluye datos personales; nombre, zona y demás datos se acuerdan en la conversación.
+- El sitio no muestra precios en esta versión; mostrarlos queda para una versión futura.
+- Las variantes se componen de un tamaño y un color elegidos por separado entre los listados de cada producto; cualquier combinación es seleccionable y las no producibles se resuelven en la conversación por WhatsApp (no hay stock en tiempo real).
+- Contenido pendiente del negocio: lista de productos y sus especificaciones, historia de la marca, número de WhatsApp, email, Instagram oficial, detalle de zonas y costos de envío, medios de pago y política de cambios. Mientras falte, el sitio no muestra textos de relleno ni enlaces rotos: la sección o dato se oculta o se reemplaza por una invitación a consultar por WhatsApp, y se completa luego sin cambios de diseño (el número de WhatsApp es requisito para publicar).
 - Las decisiones de plataforma, hospedaje y herramientas se toman en la etapa de planificación, conforme a la constitución del proyecto (sitio estático, datos en JSON versionado, paleta fija).
 - Solo se ofrece una versión en español rioplatense.
