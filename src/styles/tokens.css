@@ -29,6 +29,9 @@
   --radius-sm: 2px;
   --radius-md: 4px;
 
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   --touch-min: 2.75rem;
   --container-max: 72rem;
   --gutter: var(--space-4);

@@ -34,8 +34,18 @@ import { url } from '../lib/paths';
     border: 1px solid var(--line-soft);
     text-decoration: none;
     font-size: var(--text-sm);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease),
+      transform 0.1s;
   }
-  .filter a[aria-current='true'] {
+  .filter a:hover {
+    background: var(--surface-soft);
+    border-color: var(--negro);
+  }
+  .filter a:active {
+    transform: translateY(1px);
+  }
+  .filter a[aria-current='true'],
+  .filter a[aria-current='true']:hover {
     background: var(--negro);
     color: var(--beige);
     border-color: var(--negro);

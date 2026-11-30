@@ -73,6 +73,14 @@ const { instagram, email } = site.contact;
     align-items: center;
     min-height: var(--touch-min);
     text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(50% + 0.75em) / 0 1px;
+    transition: background-size 0.3s var(--ease);
+  }
+  .footer li a:hover,
+  .footer li :global(a:hover),
+  .footer li a:focus-visible,
+  .footer li :global(a:focus-visible) {
+    background-size: 100% 1px;
   }
   .footer__legal {
     padding-block: var(--space-5);

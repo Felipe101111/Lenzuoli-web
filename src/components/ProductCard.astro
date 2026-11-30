@@ -33,18 +33,33 @@ const first = product.images[0];
     display: block;
     text-decoration: none;
   }
+  .card :global(picture) {
+    display: block;
+    overflow: hidden;
+  }
   .card :global(img) {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    transition: transform 0.9s var(--ease-out);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .card a:hover :global(img) {
+      transform: scale(1.035);
+    }
   }
   .card__name {
     display: block;
     padding: var(--space-3) 0;
     font-family: var(--font-serif);
     font-size: var(--text-lg);
-    border-bottom: 1px solid var(--dorado);
     min-height: var(--touch-min);
+    background: linear-gradient(var(--dorado), var(--dorado)) no-repeat 0 100% / 100% 1px;
+    transition: background-size 0.3s var(--ease);
+  }
+  .card a:hover .card__name,
+  .card a:focus-visible .card__name {
+    background-size: 100% 3px;
   }
   .card[hidden] { display: none; }
 </style>

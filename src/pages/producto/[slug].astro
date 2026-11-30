@@ -36,7 +36,7 @@ const productCategories = categories.filter((c) => product.categories.includes(c
     <div class="product__info">
       <p class="eyebrow">
         {productCategories.map((c, i) => (
-          <>{i > 0 && ' · '}<a href={url(`/categoria/${c.slug}/`)}>{c.name}</a></>
+          <>{i > 0 && ' · '}<a class="link-sweep" href={url(`/categoria/${c.slug}/`)}>{c.name}</a></>
         ))}
       </p>
       <h1>{product.name}</h1>

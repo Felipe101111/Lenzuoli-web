@@ -69,8 +69,18 @@ const groups = [
     padding-inline: var(--space-4);
     border: 1px solid var(--line-soft);
     font-size: var(--text-sm);
+    transition: background-color 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease),
+      transform 0.1s;
   }
-  .variants__option input:checked + span {
+  .variants__option:hover span {
+    background: var(--surface-soft);
+    border-color: var(--negro);
+  }
+  .variants__option:active span {
+    transform: translateY(1px);
+  }
+  .variants__option input:checked + span,
+  .variants__option:hover input:checked + span {
     background: var(--negro);
     color: var(--beige);
     border-color: var(--negro);

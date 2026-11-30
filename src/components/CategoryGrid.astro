@@ -47,10 +47,20 @@ import { url } from '../lib/paths';
     text-decoration: none;
     overflow: hidden;
   }
+  .cat-card :global(picture) {
+    display: block;
+    overflow: hidden;
+  }
   .cat-card :global(img) {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    transition: transform 0.9s var(--ease-out);
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .cat-card a:hover :global(img) {
+      transform: scale(1.035);
+    }
   }
   .cat-card__name {
     display: block;
@@ -58,6 +68,11 @@ import { url } from '../lib/paths';
     font-family: var(--font-serif);
     font-size: var(--text-lg);
     text-align: center;
-    border-bottom: 1px solid var(--dorado);
+    background: linear-gradient(var(--dorado), var(--dorado)) no-repeat 0 100% / 100% 1px;
+    transition: background-size 0.3s var(--ease);
+  }
+  .cat-card a:hover .cat-card__name,
+  .cat-card a:focus-visible .cat-card__name {
+    background-size: 100% 3px;
   }
 </style>

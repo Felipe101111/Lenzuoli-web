@@ -71,6 +71,13 @@ const multiple = images.length > 1;
     padding: 0;
     border: 1px solid var(--line-soft);
     background: transparent;
+    transition: border-color 0.25s var(--ease), transform 0.1s;
+  }
+  .gallery__thumbs button:hover {
+    border-color: var(--negro);
+  }
+  .gallery__thumbs button:active {
+    transform: translateY(1px);
   }
   .gallery__thumbs button[aria-pressed='true'] {
     border-color: var(--negro);
