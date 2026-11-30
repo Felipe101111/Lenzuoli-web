@@ -14,7 +14,7 @@ npm install
 npm run dev        # http://localhost:4321/Lenzuoli-web/
 ```
 
-En `dev` se muestran también los productos con `"draft": true`.
+En `dev` se muestran también los productos con `"draft": true`. Para verificar fichas sobre una build estática usá `npm run build:drafts` (nunca se usa en el deploy).
 
 ## Comandos de verificación
 
@@ -23,19 +23,20 @@ npm run validate          # esquema de datos, slugs, referencias, imágenes
 npm run validate:strict   # además exige whatsapp.number válido (lo corre el deploy)
 npm test                  # Vitest: pedido y mensaje de WhatsApp
 npm run check             # astro check (tipos)
-npm run build             # genera dist/
-npm run verify            # verifica dist/: aviso artesanal, alt, SEO, sin precios, paleta
-npm run preview           # sirve dist/ para probar a mano y con Lighthouse
+npm run build             # genera dist/ (sin productos draft)
+npm run build:drafts      # genera dist/ incluyendo productos draft, para verificar fichas
+npm run verify            # verifica dist/: aviso artesanal, alt, SEO/OG, sitemap, sin precios, paleta
+npm run preview           # sirve dist/ para probar a mano y con Lighthouse (usar tras build:drafts)
 ```
 
 ## Escenarios de validación
 
 | # | Escenario | Pasos | Resultado esperado |
 |---|---|---|---|
-| 1 | Inicio móvil (US1, SC-001) | Abrir `/` a 360 px | Se ven propuesta de valor y las 6 categorías en ≤ 2 pantallas; tocar una lleva a su página; sin scroll horizontal |
+| 1 | Inicio móvil (US1, SC-001) | Abrir `/` a 360×640 | Se ven propuesta de valor y las 6 categorías en ≤ 2 desplazamientos; tocar una lleva a su página; sin scroll horizontal |
 | 2 | Filtro (US2, FR-004) | `/catalogo/` → elegir «Dormitorio» | Solo productos de esa categoría; un producto multi-categoría aparece también al filtrar por la otra y una sola vez en «Todos» |
 | 3 | Ficha (US2, SC-003) | Abrir cualquier ficha | Galería, descripción, specs, selector tamaño/color, botón y aviso artesanal íntegro |
-| 4 | Pedido (US3, SC-002/004) | Agregar 2 productos con variantes, cambiar una cantidad, quitar uno, enviar | `wa.me` se abre con un mensaje igual al pedido final (ver contrato); mismo producto+variante suma cantidad |
+| 4 | Pedido (US3, SC-002/004) | Con `whatsapp.number: "5491100000000"` (ficticio, sin commitear) agregar 2 productos con variantes, cambiar una cantidad, quitar uno, enviar; cronometrar el recorrido de Inicio a pedido listo | `wa.me` se abre con un mensaje igual al pedido final (ver contrato); mismo producto+variante suma cantidad; el recorrido toma < 2 min y ≤ 6 pasos |
 | 5 | Persistencia (FR-012) | Recargar / cerrar y reabrir | El pedido se conserva; en navegación privada o con storage bloqueado, funciona en la sesión |
 | 6 | Pedido vacío | `/pedido/` sin líneas | Mensaje + acceso a Catálogo; envío deshabilitado |
 | 7 | Editar datos (US4, SC-005) | Agregar un producto en `products.json` + sus fotos | Aparece en catálogo, categoría y ficha sin tocar páginas; `validate` falla con mensaje claro si falta una imagen |

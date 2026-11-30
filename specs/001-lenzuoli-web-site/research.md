@@ -72,7 +72,7 @@ Todas las decisiones de plataforma quedan resueltas aquí; no quedan `NEEDS CLAR
 
 ## R8. Número de WhatsApp pendiente (FR-015)
 
-- **Decision**: `site.json` → `whatsapp.number: null` mientras no exista. Componentes `WhatsAppLink`/CTA devuelven `null` (se ocultan) y `/pedido` muestra «Estamos preparando el canal de pedidos» **sin** botón de envío falso. Un script `scripts/validate-data.mjs --strict` **falla el deploy** en GitHub Actions si el número es `null` o inválido: así el requisito «obligatorio para publicar» se hace cumplir de forma automática, mientras `npm run dev`/`build` local siguen funcionando.
+- **Decision**: `site.json` → `whatsapp.number: null` mientras no exista. Componentes `WhatsAppLink`/CTA devuelven `null` (se ocultan) y `/pedido` muestra «Estamos preparando el canal de pedidos» **sin** botón de envío falso. Un script `scripts/validate-data.ts --strict` **falla el deploy** en GitHub Actions si el número es `null` o inválido: así el requisito «obligatorio para publicar» se hace cumplir de forma automática, mientras `npm run dev`/`build` local siguen funcionando.
 - **Rationale**: evita enlaces rotos y evita publicar sin la única vía de conversión.
 - **Contenido pendiente similar** (email, Instagram, zonas/costos, medios de pago, cambios, historia): campos `null`/ausentes en `site.json`; cada componente se oculta o muestra la invitación a consultar por WhatsApp. Cero textos de relleno (clarificación 5).
 
@@ -115,7 +115,7 @@ Todas las decisiones de plataforma quedan resueltas aquí; no quedan `NEEDS CLAR
 - **Decision**:
   - **Vitest** para lógica pura: `cart` (reglas de líneas, normalización de cantidades, persistencia con `localStorage` simulado, fallo de storage), `whatsapp` (formato exacto, codificación, número inválido, 30 líneas) y `data` (esquema, slugs, referencias cruzadas, imágenes existentes).
   - **`astro check`** para tipos.
-  - **Script de verificación sobre `dist/`** (`scripts/verify-dist.mjs`): aviso artesanal íntegro en todas las fichas (SC-003), todas las `<img>` con `alt` (SC-008), `<title>` y `meta description` únicos por página, JSON-LD de producto presente y válido, ausencia de `$` / «precio» en el HTML, y ausencia de literales de color fuera de `tokens.css` (SC-009).
+  - **Script de verificación sobre `dist/`** (`scripts/verify-dist.mjs`): aviso artesanal íntegro en todas las fichas (SC-003), todas las `<img>` con `alt` (SC-008), `<title>` y `meta description` únicos por página, JSON-LD de producto presente y válido, ausencia de `$`+dígitos y de campos `price`/`offers` en el HTML y el JSON-LD (la palabra «precio» en copy está permitida), Open Graph y canonical por página, sitemap sin `/pedido/` ni 404, enlaces de navegación en todas las páginas, y ausencia de literales de color fuera de `tokens.css` (SC-009).
   - **Lighthouse** (CLI, `npx lighthouse`) manual antes de publicar en Inicio, Catálogo, una categoría, una ficha y Pedido, en móvil (>90 en las 4 categorías, SC-007). Opcionalmente `@lhci/cli` en el workflow de PR; se difiere para no sumar dependencias salvo que la dueña lo pida.
   - **Playwright**: se **difiere**; el flujo de pedido se cubre con Vitest (lógica) y con el guion manual de `quickstart.md`. Se reevaluará si el flujo se vuelve más complejo.
 - **Rationale**: máxima cobertura de requisitos verificables con mínimas dependencias (X).
@@ -132,6 +132,6 @@ Todas las decisiones de plataforma quedan resueltas aquí; no quedan `NEEDS CLAR
 
 ## R18. Datos iniciales (seed)
 
-- **Decision**: el repositorio se entrega con las 6 categorías reales y `products.json` con **2–3 productos de ejemplo claramente marcados** (`"draft": true` → se excluyen del build de producción mediante `import.meta.env.PROD`) o, si el negocio ya entrega su lista, con los productos reales. Las fotos de ejemplo son placeholders neutros dentro de la paleta. Los productos `draft` solo se ven en `npm run dev` para probar fichas, filtros y pedido.
+- **Decision**: el repositorio se entrega con las 6 categorías reales y `products.json` con **2–3 productos de ejemplo claramente marcados** (`"draft": true` → se excluyen del build de producción: solo entran en `npm run dev` y en `npm run build:drafts`, que usa `--mode drafts` y nunca se usa en el deploy) o, si el negocio ya entrega su lista, con los productos reales. Las fotos de ejemplo son placeholders neutros dentro de la paleta. Los productos `draft` solo se ven en `npm run dev` y en `npm run build:drafts` (para verificar fichas con `verify` y Lighthouse sobre `preview`).
 - **Rationale**: el catálogo real está pendiente (spec); sin datos de prueba no se pueden probar los flujos, pero no se debe publicar relleno (clarificación 5). El campo `draft` evita que el relleno llegue a producción.
 - **Efecto**: con 0 productos reales, la categoría vacía muestra descripción + mensaje amable (edge case) y el catálogo muestra el mensaje de «Estamos preparando el catálogo» e invita a WhatsApp.

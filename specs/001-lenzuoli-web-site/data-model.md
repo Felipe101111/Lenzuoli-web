@@ -37,13 +37,13 @@ Debe haber exactamente las 6 categorías del spec (FR-001). Una categoría sin p
 | `categories` | string[] | sí | ≥ 1; cada valor debe existir en `categories.json` (clarificación 3) |
 | `description` | string | sí | |
 | `material` | string | sí | (p. ej. «Lino lavado») |
-| `sizes` | string[] | sí | ≥ 1, sin duplicados; lista de tamaños/medidas disponibles |
-| `colors` | string[] | sí | ≥ 1, sin duplicados |
+| `sizes` | string[] | sí | ≥ 1, sin duplicados, sin el carácter `\|` (se usa en la clave de línea del pedido); lista de tamaños/medidas disponibles |
+| `colors` | string[] | sí | ≥ 1, sin duplicados, sin el carácter `\|` |
 | `images` | `{src, alt}[]` | sí | ≥ 1; `src` relativo a `src/assets/images/` y debe existir; `alt` obligatorio; la primera es la principal |
 | `specs` | `{label, value}[]` | no | especificaciones adicionales (p. ej. «Hilos», «Cuidados») |
 | `featured` | boolean | no | si aparece destacado en Inicio (opcional) |
-| `model3d` | `{src, …}` | no | **reservado**; hoy ausente. Si existe, la ficha renderiza el contenedor del visor 3D |
-| `draft` | boolean | no | `true` = solo visible en `dev`; excluido del build de producción |
+| `model3d` | objeto | no | **reservado**, sin esquema aún; hoy ausente. Si existe, la ficha renderiza el contenedor del visor 3D |
+| `draft` | boolean | no | `true` = solo visible en `dev` y en `build:drafts`; excluido del build de producción |
 | `seoTitle`, `seoDescription` | string | no | override |
 
 Notas:
@@ -71,7 +71,7 @@ Notas:
 | `shipping.coverage` | string | sí | «CABA y zonas de Buenos Aires» |
 | `shipping.costsNote` | string | sí | costo se coordina por WhatsApp |
 | `shipping.zones` | `{name, note}[] \| null` | no | detalle pendiente → oculto |
-| `faq` | `{q, a}[]` | sí | puede tener entradas con `a: null` (→ invitación a WhatsApp; sin relleno) |
+| `faq` | `{q, a, source?}[]` | sí | puede tener entradas con `a: null` (→ invitación a WhatsApp; sin relleno); `source: "artisanNotice"` reutiliza `legal.artisanNotice` en lugar de repetir el texto |
 | `payments` | string \| null | no | pendiente |
 | `returnsPolicy` | string \| null | no | pendiente → invitación a WhatsApp |
 | `legal.artisanNotice` | string | sí | **texto íntegro** del aviso artesanal; única fuente (FR-007) |

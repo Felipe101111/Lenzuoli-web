@@ -43,8 +43,8 @@ Sitio 100% estático, multipágina, mobile first, que presenta la marca, muestra
 | VII. Español rioplatense / textos únicos | `site.json` fuente única; `ArtisanNotice` único render | ✅ |
 | VIII. Datos desacoplados | JSON + `getStaticPaths` + validación Zod; agregar producto sin tocar páginas | ✅ |
 | IX. SEO básico | Title/description/OG por página, JSON-LD Product, `@astrojs/sitemap` | ✅ |
-| X. Simplicidad | 4 dependencias de runtime/build; sin frameworks de UI; README documentado | ✅ (Astro justificado: único build "mínimo" con optimización de imágenes + rutas desde datos) |
-| XI. Paleta fija | Variables solo en `tokens.css`; tonos con `color-mix()`/`opacity`; verificación por grep en `verify-dist` | ✅ |
+| X. Simplicidad | 4 dependencias de runtime/build; sin frameworks de UI; README documentado | ✅ (Astro justificado: único build "mínimo" con optimización de imágenes + rutas desde datos; TypeScript es solo de desarrollo, sin costo en runtime y sin framework adicional) |
+| XI. Paleta fija | Variables solo en `tokens.css`; tonos con `color-mix()`/`opacity`; verificación por grep en `verify-dist` | ✅ (el principio aplica a CSS, HTML y JS del sitio; los assets standalone como `favicon.svg` y los placeholders usan solo los 3 valores de la paleta, y se registra en el PR) |
 | Restricciones técnicas | Mensaje generado en cliente sin servicios; originales pesadas fuera del repo; sin cookies/terceros | ✅ |
 
 **Resultado**: sin violaciones; no se requiere Complejidad Tracking. Desviación menor documentada (no es violación): las imágenes fuente viven en `src/assets/images/` y no en `public/images/` porque `astro:assets` no optimiza `public/` (ver R5).
@@ -81,7 +81,8 @@ public/
 ├── images/                    # solo sin procesar: logo.svg, favicon, og-default.jpg
 └── robots.txt
 scripts/
-├── validate-data.mjs          # esquema + referencias + imágenes (+ --strict)
+├── validate-data.ts           # esquema + referencias + imágenes (+ --strict); corre con node ≥ 22.18
+├── make-placeholders.mjs      # genera fotos placeholder de ejemplo
 └── verify-dist.mjs            # chequeos sobre dist/
 src/
 ├── assets/images/             # fotos optimizadas (categorías y productos) procesadas por astro:assets
@@ -107,6 +108,7 @@ src/
 │   ├── cart.ts                # store del pedido + localStorage + eventos
 │   ├── order-ui.ts            # render de /pedido, contador del header, toast
 │   ├── catalog-filter.ts      # filtro por ?categoria=
+│   ├── product-gallery.ts  variant-selector.ts  add-to-order.ts
 │   └── menu.ts                # menú móvil
 ├── lib/
 │   ├── data.ts                # carga + validación Zod de los JSON
