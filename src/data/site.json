@@ -1,0 +1,65 @@
+{
+  "brand": {
+    "name": "Lenzuoli",
+    "tagline": "Luxury Bedding Collection",
+    "institutionalText": "Textiles táctiles hechos a mano, con detalles exclusivos y realizados de forma artesanal para transformar los espacios más especiales de tu hogar con calidad y exclusividad.",
+    "story": null,
+    "storyPreview": null
+  },
+  "whatsapp": {
+    "number": null,
+    "greeting": "¡Hola Lenzuoli! Quiero hacer este pedido:",
+    "closing": "¿Me ayudan con el precio y el envío?"
+  },
+  "contact": {
+    "email": null,
+    "instagram": null
+  },
+  "howToBuy": [
+    { "title": "Elegís", "text": "Recorré el catálogo, elegí tus productos y seleccioná el tamaño y el color que más te gusten." },
+    { "title": "Enviás tu pedido por WhatsApp", "text": "Armás tu pedido en el sitio y nos lo mandás por WhatsApp con un solo toque. Nosotros te confirmamos el precio y los detalles." },
+    { "title": "Fabricamos y coordinamos el envío", "text": "Hacemos tu pedido a mano y coordinamos con vos la entrega." }
+  ],
+  "whyLenzuoli": [
+    { "title": "Hecho a mano", "text": "Cada pieza es 100% artesanal, trabajada con dedicación y cuidado." },
+    { "title": "Detalles exclusivos", "text": "Terminaciones y detalles únicos que transforman los espacios más especiales de tu hogar." },
+    { "title": "Calidad", "text": "Telas seleccionadas y un tacto suave que se nota desde el primer uso." }
+  ],
+  "shipping": {
+    "coverage": "CABA y zonas de Buenos Aires",
+    "costsNote": "El costo del envío depende de tu zona y se coordina con nosotros por WhatsApp al confirmar tu pedido.",
+    "zones": null
+  },
+  "faq": [
+    {
+      "q": "¿Cómo se compra?",
+      "a": "Elegís tus productos, armás tu pedido en el sitio y lo enviás por WhatsApp. Nosotros te respondemos con el precio, los tiempos y cómo seguir."
+    },
+    {
+      "q": "¿Cuánto tarda la fabricación?",
+      "a": null,
+      "source": "artisanNotice"
+    },
+    {
+      "q": "¿Hacen envíos?",
+      "a": "Sí, llegamos a CABA y zonas de Buenos Aires. El costo se coordina por WhatsApp al confirmar tu pedido."
+    },
+    {
+      "q": "¿Cuáles son los medios de pago?",
+      "a": null
+    },
+    {
+      "q": "¿Puedo hacer cambios o devoluciones?",
+      "a": null
+    }
+  ],
+  "payments": null,
+  "returnsPolicy": null,
+  "legal": {
+    "artisanNotice": "Se trata de un producto 100% artesanal. El tiempo de fabricación puede ser de 10 días hábiles desde la confirmación de la compra. Las imágenes son solo ilustrativas. El tono de las telas puede variar según la iluminación."
+  },
+  "seo": {
+    "defaultDescription": "Lenzuoli: textiles táctiles hechos a mano, con detalles exclusivos y realizados de forma artesanal para tu hogar.",
+    "ogImage": "/images/og-default.jpg"
+  }
+}

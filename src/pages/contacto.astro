@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { site } from '../lib/data';
+
+const { email, instagram } = site.contact;
+const hasWhatsApp = Boolean(site.whatsapp.number);
+const hasAny = hasWhatsApp || Boolean(email) || Boolean(instagram);
+---
+
+<Layout
+  title="Contacto | Lenzuoli"
+  description="Escribinos por WhatsApp para consultar por tu pedido, tu envío o cualquier duda sobre nuestros textiles artesanales."
+>
+  <section class="section container prose">
+    <h1 class="center">Contacto</h1>
+
+    {hasAny ? (
+      <div class="stack center">
+        {hasWhatsApp && (
+          <>
+            <p class="lead">La forma más rápida de comunicarte con nosotros es por WhatsApp.</p>
+            <WhatsAppLink text="Escribinos por WhatsApp" />
+          </>
+        )}
+        {instagram && (
+          <p><a href={instagram.url} target="_blank" rel="noopener">Instagram {instagram.handle}</a></p>
+        )}
+        {email && <p><a href={`mailto:${email}`}>{email}</a></p>}
+      </div>
+    ) : (
+      <p class="notice-empty">Estamos preparando nuestros canales de contacto. ¡Muy pronto vas a poder escribirnos desde acá!</p>
+    )}
+  </section>
+</Layout>
+
+<style>
+  .prose { max-width: 46rem; }
+</style>

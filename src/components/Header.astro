@@ -1,0 +1,161 @@
+---
+import Logo from './Logo.astro';
+import { categories } from '../lib/data';
+import { url } from '../lib/paths';
+
+const nav = [
+  { href: url('/'), label: 'Inicio' },
+  { href: url('/catalogo/'), label: 'Catálogo' },
+  { href: url('/nosotros/'), label: 'Nosotros' },
+  { href: url('/preguntas-frecuentes/'), label: 'Preguntas frecuentes' },
+  { href: url('/envios/'), label: 'Envíos' },
+  { href: url('/contacto/'), label: 'Contacto' },
+];
+const current = Astro.url.pathname;
+---
+
+<header class="header">
+  <div class="container header__bar">
+    <a class="header__logo" href={url('/')} aria-label="Lenzuoli, ir al inicio">
+      <Logo />
+    </a>
+
+    <a class="header__order" href={url('/pedido/')}>
+      Pedido <span data-pedido-count aria-live="polite">(0)</span>
+    </a>
+
+    <button
+      class="header__toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+      data-menu-toggle
+    >
+      <span class="visually-hidden">Menú</span>
+      <span class="header__burger" aria-hidden="true"></span>
+    </button>
+
+    <nav id="menu-principal" class="header__nav" aria-label="Principal" data-menu>
+      <ul>
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={current === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+        <li class="header__cats">
+          <span class="eyebrow">Categorías</span>
+          <ul>
+            {categories.map((c) => (
+              <li>
+                <a href={url(`/categoria/${c.slug}/`)} aria-current={current === url(`/categoria/${c.slug}/`) ? 'page' : undefined}>
+                  {c.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    border-bottom: 1px solid var(--dorado);
+    background: var(--beige);
+    position: relative;
+    z-index: 20;
+  }
+  .header__bar {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+  .header__logo {
+    justify-self: start;
+    text-decoration: none;
+    display: inline-flex;
+    min-height: var(--touch-min);
+    align-items: center;
+  }
+  .header__order {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: var(--touch-min);
+    padding-inline: var(--space-3);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--line-soft);
+  }
+  .header__toggle {
+    width: var(--touch-min);
+    height: var(--touch-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1px solid var(--line-soft);
+  }
+  .header__burger,
+  .header__burger::before,
+  .header__burger::after {
+    display: block;
+    width: 1.25rem;
+    height: 2px;
+    background: var(--negro);
+    content: '';
+    position: relative;
+  }
+  .header__burger::before { position: absolute; top: -6px; }
+  .header__burger::after { position: absolute; top: 6px; }
+
+  .header__nav {
+    grid-column: 1 / -1;
+    display: none;
+    padding-block: var(--space-4);
+  }
+  .header__nav[data-open='true'] { display: block; }
+  .header__nav ul { list-style: none; }
+  .header__nav a {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    text-decoration: none;
+  }
+  .header__nav a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--dorado);
+    text-decoration-thickness: 2px;
+  }
+  .header__cats { margin-top: var(--space-3); border-top: 1px solid var(--line-soft); padding-top: var(--space-3); }
+
+  @media (min-width: 64em) {
+    .header__bar {
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'logo nav order';
+    }
+    .header__logo { grid-area: logo; }
+    .header__order { grid-area: order; }
+    .header__toggle { display: none; }
+    .header__nav {
+      grid-area: nav;
+      grid-column: auto;
+      display: block;
+      padding: 0;
+    }
+    .header__nav > ul {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      column-gap: var(--space-3);
+      align-items: center;
+    }
+    .header__nav a { font-size: var(--text-sm); padding-inline: var(--space-2); }
+    .header__cats { display: none; }
+  }
+</style>

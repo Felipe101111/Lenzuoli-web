@@ -1,0 +1,53 @@
+---
+import type { Product } from '../lib/schemas';
+import { url } from '../lib/paths';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+<div
+  class="add"
+  data-add-to-order
+  data-slug={product.slug}
+  data-name={product.name}
+  data-order-url={url('/pedido/')}
+>
+  <button class="btn" type="button" data-add-button>Agregar al pedido</button>
+  <p class="add__error" role="alert" data-add-error hidden></p>
+  <div class="add__toast" role="status" aria-live="polite" data-add-toast></div>
+</div>
+
+<script>
+  import '../scripts/add-to-order.ts';
+</script>
+
+<style>
+  .add { display: grid; gap: var(--space-3); }
+  .add__error {
+    margin: 0;
+    padding: var(--space-3);
+    border: 1px solid var(--negro);
+    font-size: var(--text-sm);
+  }
+  .add__toast:empty { display: none; }
+  .add__toast {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--dorado);
+    background: var(--surface-soft);
+    font-size: var(--text-sm);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .add__toast :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+  }
+</style>

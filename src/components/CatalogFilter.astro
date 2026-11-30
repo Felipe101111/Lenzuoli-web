@@ -1,0 +1,43 @@
+---
+import { categories } from '../lib/data';
+import { url } from '../lib/paths';
+---
+
+<nav class="filter" aria-label="Filtrar por categoría" data-catalog-filter>
+  <ul>
+    <li><a href={url('/catalogo/')} data-filter="" aria-current="true">Todos</a></li>
+    {categories.map((c) => (
+      <li><a href={`${url('/catalogo/')}?categoria=${c.slug}`} data-filter={c.slug}>{c.name}</a></li>
+    ))}
+  </ul>
+</nav>
+<p class="muted" data-filter-empty hidden>No hay productos en esta categoría por ahora.</p>
+
+<script>
+  import '../scripts/catalog-filter.ts';
+</script>
+
+<style>
+  .filter { margin-bottom: var(--space-6); }
+  .filter ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+  }
+  .filter a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding-inline: var(--space-4);
+    border: 1px solid var(--line-soft);
+    text-decoration: none;
+    font-size: var(--text-sm);
+  }
+  .filter a[aria-current='true'] {
+    background: var(--negro);
+    color: var(--beige);
+    border-color: var(--negro);
+  }
+</style>

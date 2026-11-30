@@ -1,0 +1,17 @@
+---
+import { buildContactUrl } from '../lib/whatsapp';
+import { site } from '../lib/data';
+
+interface Props {
+  text?: string;
+  class?: string;
+  message?: string;
+}
+
+const { text = 'Escribinos por WhatsApp', class: className = 'btn', message } = Astro.props;
+const href = buildContactUrl(site.whatsapp.number, message);
+---
+
+{href && (
+  <a class={className} href={href} target="_blank" rel="noopener">{text}</a>
+)}

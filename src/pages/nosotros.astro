@@ -1,0 +1,35 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { site } from '../lib/data';
+
+const story = site.brand.story;
+---
+
+<Layout
+  title="Nosotros | Lenzuoli"
+  description="Conocé Lenzuoli: textiles táctiles hechos a mano, con detalles exclusivos y realizados de forma artesanal."
+>
+  <section class="section container prose">
+    <h1 class="center">Nosotros</h1>
+    <p class="lead center">{site.brand.institutionalText}</p>
+
+    {story && story.length > 0 && (
+      <>
+        <hr class="divider" />
+        <div class="stack">
+          {story.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </>
+    )}
+
+    <div class="center cta">
+      <WhatsAppLink text="Escribinos por WhatsApp" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose { max-width: 46rem; }
+  .cta { margin-top: var(--space-6); }
+</style>

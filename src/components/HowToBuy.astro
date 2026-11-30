@@ -1,0 +1,33 @@
+---
+import { site } from '../lib/data';
+---
+
+<section class="section container" aria-labelledby="como-titulo">
+  <h2 id="como-titulo" class="section__title">Cómo se compra</h2>
+  <ol class="grid grid--3 steps">
+    {site.howToBuy.map((step, i) => (
+      <li class="step">
+        <span class="step__num" aria-hidden="true">{i + 1}</span>
+        <h3>{step.title}</h3>
+        <p class="muted">{step.text}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .steps { list-style: none; counter-reset: paso; }
+  .step { text-align: center; padding: var(--space-4); }
+  .step__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: var(--space-3);
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+  }
+</style>

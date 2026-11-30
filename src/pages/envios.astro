@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { site } from '../lib/data';
+
+const { coverage, costsNote, zones } = site.shipping;
+---
+
+<Layout
+  title="Envíos | Lenzuoli"
+  description="Hacemos envíos a CABA y zonas de Buenos Aires. El costo se coordina por WhatsApp al confirmar tu pedido."
+>
+  <section class="section container prose">
+    <h1 class="center">Envíos</h1>
+    <div class="stack">
+      <p class="lead"><strong>Cobertura:</strong> {coverage}.</p>
+      <p>{costsNote}</p>
+    </div>
+
+    {zones && zones.length > 0 && (
+      <ul class="zones">
+        {zones.map((zone) => (
+          <li><strong>{zone.name}</strong> — {zone.note}</li>
+        ))}
+      </ul>
+    )}
+
+    <div class="center cta">
+      <WhatsAppLink text="Consultar mi envío por WhatsApp" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .prose { max-width: 46rem; }
+  .zones { list-style: none; margin-top: var(--space-5); }
+  .zones li { padding-block: var(--space-3); border-bottom: 1px solid var(--line-soft); }
+  .cta { margin-top: var(--space-6); }
+</style>

@@ -1,0 +1,18 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FaqList from '../components/FaqList.astro';
+---
+
+<Layout
+  title="Preguntas frecuentes | Lenzuoli"
+  description="Respuestas a las dudas más comunes: cómo comprar, tiempos de fabricación, envíos, medios de pago y cambios."
+>
+  <section class="section container prose">
+    <h1 class="center">Preguntas frecuentes</h1>
+    <FaqList />
+  </section>
+</Layout>
+
+<style>
+  .prose { max-width: 46rem; }
+</style>

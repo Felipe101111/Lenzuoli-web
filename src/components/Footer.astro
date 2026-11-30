@@ -1,0 +1,86 @@
+---
+import Logo from './Logo.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+import { site, categories } from '../lib/data';
+import { url } from '../lib/paths';
+
+const { instagram, email } = site.contact;
+---
+
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo />
+      <p class="muted">{site.brand.institutionalText}</p>
+    </div>
+
+    <nav aria-label="Secundaria">
+      <h2 class="footer__title">Explorá</h2>
+      <ul>
+        <li><a href={url('/catalogo/')}>Catálogo</a></li>
+        {categories.map((c) => <li><a href={url(`/categoria/${c.slug}/`)}>{c.name}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Información">
+      <h2 class="footer__title">Información</h2>
+      <ul>
+        <li><a href={url('/nosotros/')}>Nosotros</a></li>
+        <li><a href={url('/preguntas-frecuentes/')}>Preguntas frecuentes</a></li>
+        <li><a href={url('/envios/')}>Envíos</a></li>
+        <li><a href={url('/contacto/')}>Contacto</a></li>
+        <li><a href={url('/pedido/')}>Pedido</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="footer__title">Contacto</h2>
+      <ul>
+        <li><WhatsAppLink text="WhatsApp" class="footer__link" /></li>
+        {instagram && <li><a class="footer__link" href={instagram.url} target="_blank" rel="noopener">Instagram {instagram.handle}</a></li>}
+        {email && <li><a class="footer__link" href={`mailto:${email}`}>{email}</a></li>}
+      </ul>
+    </div>
+  </div>
+  <div class="container footer__legal">
+    <p class="muted">© {new Date().getFullYear()} {site.brand.name} · {site.brand.tagline}</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-8);
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--dorado);
+    background: var(--surface-soft);
+  }
+  .footer__grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+  .footer__title {
+    font-family: var(--font-sans);
+    font-size: var(--text-xs);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: var(--space-3);
+  }
+  .footer ul { list-style: none; }
+  .footer li a,
+  .footer li :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    text-decoration: none;
+  }
+  .footer__legal {
+    padding-block: var(--space-5);
+    margin-top: var(--space-5);
+    border-top: 1px solid var(--line-soft);
+    font-size: var(--text-sm);
+  }
+  @media (min-width: 48em) {
+    .footer__grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+  }
+</style>

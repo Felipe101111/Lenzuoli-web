@@ -1,0 +1,30 @@
+---
+import ProductCard from './ProductCard.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+import type { Product } from '../lib/schemas';
+import { site } from '../lib/data';
+
+interface Props {
+  products: Product[];
+  emptyMessage?: string;
+}
+
+const { products, emptyMessage = 'Estamos preparando esta selección.' } = Astro.props;
+const hasWhatsApp = Boolean(site.whatsapp.number);
+---
+
+{products.length > 0 ? (
+  <ul class="grid grid--3 product-grid" data-product-grid>
+    {products.map((p, i) => <ProductCard product={p} eager={i === 0} />)}
+  </ul>
+) : (
+  <div class="notice-empty">
+    <p>{emptyMessage}</p>
+    {hasWhatsApp && <p class="muted">Si querés algo en particular, consultanos por WhatsApp.</p>}
+    {hasWhatsApp && <WhatsAppLink text="Consultar por WhatsApp" />}
+  </div>
+)}
+
+<style>
+  .product-grid { list-style: none; }
+</style>

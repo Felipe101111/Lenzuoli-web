@@ -1,0 +1,79 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/utilities.css';
+import interLatin from '../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import serifLatin from '../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../lib/data';
+import { absoluteUrl } from '../lib/paths';
+import { seoDescription, seoTitle, type SeoType } from '../lib/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata | string;
+  type?: SeoType;
+  theme?: 'default' | 'warm';
+  noindex?: boolean;
+}
+
+const { title, description, image, type = 'website', theme = 'default', noindex = false } = Astro.props;
+
+const pageTitle = seoTitle(title);
+const pageDescription = seoDescription(description);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+let ogImage: string;
+if (image && typeof image !== 'string') {
+  const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+  ogImage = new URL(og.src, Astro.site).href;
+} else {
+  ogImage = absoluteUrl(image ?? site.seo.ogImage, Astro.site);
+}
+---
+
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/favicon.svg`} />
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:site_name" content={site.brand.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <slot name="head" />
+  </head>
+  <body data-theme={theme}>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <Header />
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/menu.ts';
+      import '../scripts/order-ui.ts';
+    </script>
+  </body>
+</html>

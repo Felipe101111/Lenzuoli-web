@@ -1,0 +1,85 @@
+---
+import { Picture } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import ProductGrid from '../../components/ProductGrid.astro';
+import { categories, getProductsByCategory } from '../../lib/data';
+import { resolveImage } from '../../lib/images';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+
+const { category } = Astro.props;
+const products = getProductsByCategory(category.slug);
+const image = resolveImage(category.image);
+const warm = category.theme === 'warm';
+---
+
+<Layout
+  title={category.seoTitle ?? `${category.name} | Lenzuoli`}
+  description={category.seoDescription ?? category.description}
+  image={image}
+  theme={category.theme ?? 'default'}
+>
+  <section class:list={['cat-hero', { 'cat-hero--warm': warm }]}>
+    <div class="cat-hero__media">
+      <Picture
+        formats={['avif', 'webp']}
+        src={image}
+        alt={category.imageAlt}
+        widths={[480, 768, 1200, 1600]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+    <div class="container cat-hero__text">
+      <h1>{category.name}</h1>
+      {warm && (
+        <svg class="paw" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true" fill="currentColor">
+          <ellipse cx="32" cy="42" rx="14" ry="11" />
+          <ellipse cx="14" cy="28" rx="6" ry="8" />
+          <ellipse cx="26" cy="16" rx="6" ry="8" />
+          <ellipse cx="38" cy="16" rx="6" ry="8" />
+          <ellipse cx="50" cy="28" rx="6" ry="8" />
+        </svg>
+      )}
+      <p class="lead">{category.description}</p>
+    </div>
+  </section>
+
+  <section class:list={['section container', { 'section--warm': warm }]}>
+    <ProductGrid products={products} emptyMessage="Estamos preparando esta categoría. Muy pronto vas a ver acá nuestros productos." />
+  </section>
+</Layout>
+
+<style>
+  .cat-hero__media :global(img) {
+    width: 100%;
+    height: 40svh;
+    object-fit: cover;
+  }
+  .cat-hero__text {
+    text-align: center;
+    padding-block: var(--space-6);
+    max-width: 48rem;
+  }
+  .paw {
+    margin: 0 auto var(--space-3);
+    color: var(--negro);
+  }
+  .cat-hero--warm {
+    background: color-mix(in srgb, var(--dorado) 8%, var(--beige));
+    border-bottom: 1px solid var(--dorado);
+  }
+  .cat-hero--warm .cat-hero__media :global(img) {
+    height: 55svh;
+  }
+  .cat-hero--warm h1 {
+    font-size: var(--text-4xl);
+  }
+  .section--warm {
+    padding-top: var(--space-7);
+  }
+</style>

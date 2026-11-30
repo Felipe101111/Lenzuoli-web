@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import type { Product } from '../lib/schemas';
+import { resolveImage } from '../lib/images';
+import { url } from '../lib/paths';
+
+interface Props {
+  product: Product;
+  eager?: boolean;
+}
+
+const { product, eager = false } = Astro.props;
+const first = product.images[0];
+---
+
+<li class="card" data-categorias={product.categories.join(' ')}>
+  <a href={url(`/producto/${product.slug}/`)}>
+    <Picture
+      formats={['avif', 'webp']}
+      src={resolveImage(first.src)}
+      alt={first.alt}
+      widths={[360, 640, 900]}
+      sizes="(min-width: 64em) 22rem, (min-width: 40em) 45vw, 100vw"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+    <span class="card__name">{product.name}</span>
+  </a>
+</li>
+
+<style>
+  .card a {
+    display: block;
+    text-decoration: none;
+  }
+  .card :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .card__name {
+    display: block;
+    padding: var(--space-3) 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    border-bottom: 1px solid var(--dorado);
+    min-height: var(--touch-min);
+  }
+  .card[hidden] { display: none; }
+</style>

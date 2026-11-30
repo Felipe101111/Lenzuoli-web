@@ -1,0 +1,43 @@
+---
+import ArtisanNotice from './ArtisanNotice.astro';
+import WhatsAppLink from './WhatsAppLink.astro';
+import { site } from '../lib/data';
+
+const hasWhatsApp = Boolean(site.whatsapp.number);
+const items = site.faq.filter((item) => item.a !== null || item.source === 'artisanNotice' || hasWhatsApp);
+---
+
+<div class="faq">
+  {items.map((item) => (
+    <details>
+      <summary>{item.q}</summary>
+      <div class="faq__answer">
+        {item.source === 'artisanNotice' ? (
+          <ArtisanNotice />
+        ) : item.a !== null ? (
+          <p>{item.a}</p>
+        ) : (
+          <>
+            <p class="muted">Consultanos por WhatsApp y te contamos.</p>
+            <WhatsAppLink text="Consultar por WhatsApp" />
+          </>
+        )}
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  details { border-bottom: 1px solid var(--line-soft); }
+  summary {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-min);
+    padding-block: var(--space-3);
+    cursor: pointer;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+  }
+  .faq__answer { padding-bottom: var(--space-4); }
+  .faq__answer :global(.artisan) { margin-top: 0; }
+</style>

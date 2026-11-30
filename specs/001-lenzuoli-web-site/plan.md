@@ -106,7 +106,8 @@ src/
 │   └── producto/[slug].astro
 ├── scripts/
 │   ├── cart.ts                # store del pedido + localStorage + eventos
-│   ├── order-ui.ts            # render de /pedido, contador del header, toast
+│   ├── order-ui.ts            # contador del header (global)
+│   ├── order-page.ts          # render de /pedido, envío por WhatsApp
 │   ├── catalog-filter.ts      # filtro por ?categoria=
 │   ├── product-gallery.ts  variant-selector.ts  add-to-order.ts
 │   └── menu.ts                # menú móvil
@@ -118,6 +119,7 @@ src/
 │   └── seo.ts                 # metadatos y JSON-LD
 ├── styles/
 │   ├── tokens.css             # ÚNICO lugar con colores, escala tipográfica y espaciados
+│   ├── fonts.css              # @font-face autoalojados (solo latin y latin-ext)
 │   ├── base.css  layout.css  utilities.css
 └── env.d.ts
 tests/
@@ -136,7 +138,7 @@ tests/
 | FR-005 | `categoria/[slug].astro`, `theme: warm` para Huellitas |
 | FR-006/007 | `producto/[slug].astro`, `ArtisanNotice` (R9, R10, R11) |
 | FR-008 | `nosotros`, `preguntas-frecuentes`, `envios`, `contacto` leyendo `site.json` |
-| FR-010–014 | `cart.ts`, `order-ui.ts`, `whatsapp.ts` (R6, R7) |
+| FR-010–014 | `cart.ts`, `order-ui.ts`, `order-page.ts`, `whatsapp.ts` (R6, R7) |
 | FR-015 | `site.json` + `validate:strict` en deploy (R8) |
 | FR-016/017/018 | `src/lib/data.ts` con esquema `.strict()` sin precios (R3b) |
 | FR-019/020 | `envios`, `preguntas-frecuentes`; contenido pendiente → invitación a WhatsApp |

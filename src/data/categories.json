@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "comedor",
+    "name": "Comedor",
+    "description": "Manteles, caminos de mesa y servilletas para que cada encuentro tenga un detalle hecho a mano.",
+    "image": "categorias/comedor.jpg",
+    "imageAlt": "Mesa de comedor vestida con textiles artesanales en tonos neutros",
+    "order": 1
+  },
+  {
+    "slug": "dormitorio",
+    "name": "Dormitorio",
+    "description": "Sábanas, fundas y cubrecamas con tacto suave para descansar en un ambiente a tu medida.",
+    "image": "categorias/dormitorio.jpg",
+    "imageAlt": "Cama con ropa de cama artesanal en tonos neutros",
+    "order": 2
+  },
+  {
+    "slug": "cocina",
+    "name": "Cocina",
+    "description": "Repasadores, delantales y accesorios textiles que hacen más lindo el corazón de la casa.",
+    "image": "categorias/cocina.jpg",
+    "imageAlt": "Cocina con repasadores y textiles artesanales",
+    "order": 3
+  },
+  {
+    "slug": "bano",
+    "name": "Baño",
+    "description": "Toallas y textiles de baño pensados para sentir calidez y calidad todos los días.",
+    "image": "categorias/bano.jpg",
+    "imageAlt": "Baño con toallas y textiles artesanales",
+    "order": 4
+  },
+  {
+    "slug": "placard",
+    "name": "Placard",
+    "description": "Fundas, organizadores y bolsas textiles para mantener tu placard prolijo y con estilo.",
+    "image": "categorias/placard.jpg",
+    "imageAlt": "Placard ordenado con organizadores textiles artesanales",
+    "order": 5
+  },
+  {
+    "slug": "huellitas",
+    "name": "Huellitas",
+    "description": "Camitas y mantas para tus compañeros peludos: la misma calidad artesanal, con todo el cariño.",
+    "image": "categorias/huellitas.jpg",
+    "imageAlt": "Cama textil artesanal para mascotas",
+    "order": 6,
+    "theme": "warm"
+  }
+]

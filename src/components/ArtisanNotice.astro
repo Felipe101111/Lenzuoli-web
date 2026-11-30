@@ -1,0 +1,19 @@
+---
+import { site } from '../lib/data';
+---
+
+<aside class="artisan" aria-label="Aviso sobre productos artesanales">
+  <p>{site.legal.artisanNotice}</p>
+</aside>
+
+<style>
+  .artisan {
+    margin-top: var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border-left: 2px solid var(--dorado);
+    background: var(--surface-soft);
+    font-size: var(--text-sm);
+    color: var(--text-soft);
+  }
+  .artisan p { margin: 0; }
+</style>

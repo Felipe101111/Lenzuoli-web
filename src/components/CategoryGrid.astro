@@ -1,0 +1,63 @@
+---
+import { Picture } from 'astro:assets';
+import { categories } from '../lib/data';
+import { resolveImage } from '../lib/images';
+import { url } from '../lib/paths';
+---
+
+<section class="section container" aria-labelledby="categorias-titulo">
+  <h2 id="categorias-titulo" class="section__title">Elegí tu ambiente</h2>
+  <ul class="cat-grid">
+    {categories.map((c) => (
+      <li class="cat-card">
+        <a href={url(`/categoria/${c.slug}/`)}>
+          <Picture
+            formats={['avif', 'webp']}
+            src={resolveImage(c.image)}
+            alt={c.imageAlt}
+            widths={[360, 640, 900]}
+            sizes="(min-width: 64em) 22rem, 50vw"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="cat-card__name">{c.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .cat-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4) var(--space-3);
+  }
+  @media (min-width: 64em) {
+    .cat-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-5);
+    }
+  }
+  .cat-card a {
+    display: block;
+    position: relative;
+    min-height: var(--touch-min);
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .cat-card :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .cat-card__name {
+    display: block;
+    padding: var(--space-2) 0;
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    text-align: center;
+    border-bottom: 1px solid var(--dorado);
+  }
+</style>

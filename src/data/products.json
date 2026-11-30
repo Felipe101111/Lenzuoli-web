@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "sabana-lino-arena",
+    "name": "Sábana de lino lavado",
+    "categories": ["dormitorio", "huellitas"],
+    "description": "Sábana de lino lavado de tacto suave y caída natural. Producto de ejemplo para probar el sitio.",
+    "material": "Lino lavado",
+    "sizes": ["1 plaza", "2 plazas", "Queen", "King"],
+    "colors": ["Arena", "Blanco roto", "Gris humo"],
+    "images": [
+      { "src": "productos/sabana-lino-arena-01.jpg", "alt": "Sábana de lino lavado color arena sobre una cama" },
+      { "src": "productos/sabana-lino-arena-02.jpg", "alt": "Detalle del tejido de la sábana de lino lavado" }
+    ],
+    "specs": [
+      { "label": "Cuidados", "value": "Lavar a mano o ciclo suave" },
+      { "label": "Terminación", "value": "Dobladillo cosido a mano" }
+    ],
+    "featured": true,
+    "draft": true
+  },
+  {
+    "slug": "camino-de-mesa-bordado",
+    "name": "Camino de mesa bordado",
+    "categories": ["comedor"],
+    "description": "Camino de mesa con borde bordado a mano. Producto de ejemplo para probar el sitio.",
+    "material": "Algodón",
+    "sizes": ["Único"],
+    "colors": ["Natural"],
+    "images": [
+      { "src": "productos/camino-de-mesa-bordado-01.jpg", "alt": "Camino de mesa bordado sobre una mesa de comedor" }
+    ],
+    "draft": true
+  },
+  {
+    "slug": "cubrecama-matelase",
+    "name": "Cubrecama matelasé",
+    "categories": ["dormitorio"],
+    "description": "Cubrecama matelasé con textura en relieve y detalles exclusivos. Producto de ejemplo para probar el sitio.",
+    "material": "Algodón matelasé",
+    "sizes": ["2 plazas", "Queen"],
+    "colors": ["Beige", "Negro"],
+    "images": [
+      { "src": "productos/cubrecama-matelase-01.jpg", "alt": "Cubrecama matelasé extendido sobre una cama" },
+      { "src": "productos/cubrecama-matelase-02.jpg", "alt": "Detalle de la costura del cubrecama matelasé" }
+    ],
+    "specs": [{ "label": "Cuidados", "value": "Lavado suave, secar a la sombra" }],
+    "draft": true
+  }
+]

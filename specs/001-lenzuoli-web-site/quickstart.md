@@ -47,6 +47,14 @@ npm run preview           # sirve dist/ para probar a mano y con Lighthouse (usa
 
 ## Despliegue
 
+### Probar el pedido en local (escenarios 4–6)
+
+1. Poné `"number": "5491100000000"` (ficticio) en `src/data/site.json` → `whatsapp.number`. **No lo commitees**; volvé a `null` para el escenario 8.
+2. Usá `npm run dev`, o `npm run build:drafts` + `npm run preview` para tener fichas (los productos de ejemplo son `draft`).
+3. Agregá productos desde una ficha y abrí `/pedido/`.
+
+## Despliegue
+
 1. En GitHub: Settings → Pages → Source = «GitHub Actions».
 2. Cargar el número real en `src/data/site.json` (`whatsapp.number`).
 3. `git push` a `main` ⇒ el workflow `deploy.yml` valida (estricto), prueba, construye y publica en `https://felipe101111.github.io/Lenzuoli-web/`.

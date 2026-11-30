@@ -1,0 +1,17 @@
+---
+import type { Product } from '../lib/schemas';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+---
+
+{
+  /*
+    Contrato futuro: cuando exista `model3d`, un script cargará el visor con carga diferida
+    (IntersectionObserver o clic + import() dinámico). Hoy no se carga ninguna librería 3D.
+  */
+}
+{product.model3d && <div id="visor-3d" data-product={product.slug} hidden></div>}

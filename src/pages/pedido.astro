@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { products, site } from '../lib/data';
+import { url } from '../lib/paths';
+
+const index = Object.fromEntries(products.map((p) => [p.slug, { name: p.name, sizes: p.sizes, colors: p.colors }]));
+const hasWhatsApp = Boolean(site.whatsapp.number);
+---
+
+<Layout
+  title="Tu pedido | Lenzuoli"
+  description="Revisá tu pedido y enviánoslo por WhatsApp."
+>
+  <section class="section container order">
+    <h1 class="center">Tu pedido</h1>
+
+    <script type="application/json" id="catalogo-indice" set:html={JSON.stringify(index)} />
+
+    <noscript>
+      <p class="notice-empty">Para armar tu pedido necesitás tener JavaScript activado en tu navegador.</p>
+    </noscript>
+
+    <div
+      class="order__panel"
+      data-order-panel
+      data-number={site.whatsapp.number ?? ''}
+      data-greeting={site.whatsapp.greeting}
+      data-closing={site.whatsapp.closing}
+      data-catalog-url={url('/catalogo/')}
+      hidden
+    >
+      <div class="notice-empty" data-order-empty hidden>
+        <p>Todavía no agregaste productos a tu pedido.</p>
+        <a class="btn" href={url('/catalogo/')}>Ver catálogo</a>
+      </div>
+
+      <div data-order-content hidden>
+        <ul class="order__lines" data-order-list></ul>
+
+        <p class="order__warning" data-order-warning role="status" hidden></p>
+
+        {hasWhatsApp ? (
+          <div class="order__actions">
+            <a class="btn" data-order-send href="#" target="_blank" rel="noopener" aria-disabled="true">
+              Enviar pedido por WhatsApp
+            </a>
+            <p class="muted order__hint">
+              Se abre WhatsApp con tu pedido listo. Nosotros te confirmamos el precio y el envío.
+            </p>
+          </div>
+        ) : (
+          <p class="notice-empty">Estamos preparando el canal de pedidos. ¡Muy pronto vas a poder enviarnos tu pedido desde acá!</p>
+        )}
+      </div>
+    </div>
+
+    <template data-line-template>
+      <li class="line">
+        <div class="line__info">
+          <p class="line__name"></p>
+          <p class="line__variant muted"></p>
+          <p class="line__unavailable" hidden>Este producto ya no está disponible y no se incluirá en el mensaje.</p>
+        </div>
+        <div class="line__qty">
+          <button type="button" class="line__step" data-qty-minus aria-label="Restar una unidad">−</button>
+          <input type="number" inputmode="numeric" min="1" max="99" data-qty-input aria-label="Cantidad" />
+          <button type="button" class="line__step" data-qty-plus aria-label="Sumar una unidad">+</button>
+        </div>
+        <button type="button" class="line__remove" data-remove>Quitar</button>
+      </li>
+    </template>
+  </section>
+</Layout>
+
+<script>
+  import '../scripts/order-page.ts';
+</script>
+
+<style>
+  .order { max-width: 48rem; }
+  .order__lines { list-style: none; }
+  .order__actions { margin-top: var(--space-6); text-align: center; display: grid; gap: var(--space-3); justify-items: center; }
+  .order__hint { font-size: var(--text-sm); margin: 0; }
+  .order__warning {
+    margin: var(--space-4) 0 0;
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--negro);
+    font-size: var(--text-sm);
+  }
+  :global(.line) {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line-soft);
+  }
+  :global(.line p) { margin: 0; }
+  :global(.line__name) { font-family: var(--font-serif); font-size: var(--text-lg); }
+  :global(.line__variant) { font-size: var(--text-sm); }
+  :global(.line__unavailable) { font-size: var(--text-sm); margin-top: var(--space-2) !important; }
+  :global(.line[data-unavailable='true'] .line__name) { text-decoration: line-through; }
+  :global(.line__qty) { display: inline-flex; align-items: center; gap: var(--space-2); }
+  :global(.line__qty input) {
+    width: 4rem;
+    min-height: var(--touch-min);
+    text-align: center;
+    border: 1px solid var(--line-soft);
+    background: transparent;
+  }
+  :global(.line__step),
+  :global(.line__remove) {
+    min-width: var(--touch-min);
+    min-height: var(--touch-min);
+    border: 1px solid var(--line-soft);
+    background: transparent;
+    padding-inline: var(--space-3);
+  }
+  :global(.line__remove) { justify-self: start; font-size: var(--text-sm); }
+  @media (min-width: 40em) {
+    :global(.line) { grid-template-columns: 1fr auto auto; align-items: center; }
+  }
+</style>

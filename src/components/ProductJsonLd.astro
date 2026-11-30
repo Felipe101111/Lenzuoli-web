@@ -1,0 +1,32 @@
+---
+import { getImage } from 'astro:assets';
+import type { Product } from '../lib/schemas';
+import { resolveImage } from '../lib/images';
+import { absoluteUrl } from '../lib/paths';
+import { site } from '../lib/data';
+
+interface Props {
+  product: Product;
+}
+
+const { product } = Astro.props;
+const images = await Promise.all(
+  product.images.map(async (img) => {
+    const optimized = await getImage({ src: resolveImage(img.src), width: 1200, format: 'jpg' });
+    return new URL(optimized.src, Astro.site).href;
+  })
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: product.name,
+  description: product.description,
+  image: images,
+  brand: { '@type': 'Brand', name: site.brand.name },
+  material: product.material,
+  url: absoluteUrl(`/producto/${product.slug}/`, Astro.site),
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

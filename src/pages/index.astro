@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Hero from '../components/Hero.astro';
+import CategoryGrid from '../components/CategoryGrid.astro';
+import HowToBuy from '../components/HowToBuy.astro';
+import WhyLenzuoli from '../components/WhyLenzuoli.astro';
+import StoryPreview from '../components/StoryPreview.astro';
+import WhatsAppLink from '../components/WhatsAppLink.astro';
+import { site } from '../lib/data';
+import { absoluteUrl } from '../lib/paths';
+import { organizationJsonLd } from '../lib/seo';
+
+const jsonLd = organizationJsonLd({
+  name: site.brand.name,
+  url: absoluteUrl('/', Astro.site),
+  logo: absoluteUrl('/images/favicon.svg', Astro.site),
+  description: site.brand.institutionalText,
+  sameAs: site.contact.instagram ? [site.contact.instagram.url] : [],
+});
+const hasWhatsApp = Boolean(site.whatsapp.number);
+---
+
+<Layout
+  title="Lenzuoli | Textiles artesanales para tu hogar"
+  description={site.seo.defaultDescription}
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Hero />
+  <CategoryGrid />
+  <HowToBuy />
+  <WhyLenzuoli />
+  <StoryPreview />
+  {hasWhatsApp && (
+    <section class="section container cta">
+      <h2>¿Tenés una idea en mente?</h2>
+      <p class="lead">Contanos qué necesitás y lo hacemos a tu medida.</p>
+      <WhatsAppLink text="Escribinos por WhatsApp" />
+    </section>
+  )}
+</Layout>
+
+<style>
+  .cta { text-align: center; }
+</style>

@@ -1,0 +1,35 @@
+---
+import { site } from '../lib/data';
+---
+
+<section class="why" aria-labelledby="por-que-titulo">
+  <div class="container section">
+    <h2 id="por-que-titulo" class="section__title">Por qué Lenzuoli</h2>
+    <ul class="grid grid--3 reasons">
+      {site.whyLenzuoli.map((item) => (
+        <li class="reason">
+          <h3>{item.title}</h3>
+          <p class="muted">{item.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .why {
+    background: var(--surface-soft);
+    border-block: 1px solid var(--dorado);
+  }
+  .reasons { list-style: none; }
+  .reason {
+    text-align: center;
+    padding: var(--space-4);
+  }
+  .reason h3 {
+    padding-bottom: var(--space-3);
+    margin-bottom: var(--space-3);
+    border-bottom: 1px solid var(--dorado);
+    display: inline-block;
+  }
+</style>

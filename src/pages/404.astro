@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/paths';
+---
+
+<Layout
+  title="Página no encontrada | Lenzuoli"
+  description="No encontramos la página que buscás. Volvé al catálogo de Lenzuoli para seguir explorando."
+  noindex
+>
+  <section class="section container notfound">
+    <h1>No encontramos esa página</h1>
+    <p class="lead">Puede que el producto o la categoría ya no esté disponible. Mirá todo lo que tenemos en el catálogo.</p>
+    <a class="btn" href={url('/catalogo/')}>Ir al catálogo</a>
+  </section>
+</Layout>
+
+<style>
+  .notfound { text-align: center; max-width: 40rem; }
+</style>

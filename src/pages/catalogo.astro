@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CatalogFilter from '../components/CatalogFilter.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import { products } from '../lib/data';
+---
+
+<Layout
+  title="Catálogo | Lenzuoli"
+  description="Recorré el catálogo de Lenzuoli: textiles artesanales para comedor, dormitorio, cocina, baño, placard y Huellitas."
+>
+  <section class="section container">
+    <h1 class="center">Catálogo</h1>
+    {products.length > 0 && <CatalogFilter />}
+    <ProductGrid products={products} emptyMessage="Estamos preparando el catálogo." />
+  </section>
+</Layout>
